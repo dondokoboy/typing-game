@@ -114,3 +114,16 @@ body {
     font-size: 20px;
   }
 }
+
+/* 入力済み文字のスタイル */
+.entered {
+  background-color: #3498db;
+  color: white;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* 未入力文字のスタイル */
+.remained {
+  color: #333;
+}

@@ -26,12 +26,26 @@ let score = 0; // スコア
 function showRandomWord() {
   const randomIndex = Math.floor(Math.random() * words.length);
   currentWord = words[randomIndex];
-  wordDisplay.textContent = currentWord;
+  // 新しい単語を表示
+  document.querySelector(".entered").textContent = "";
+  document.querySelector(".remained").textContent = currentWord;
+}
+
+// 単語の表示を更新する関数（新規追加）
+function updateWordDisplay(word, typedText) {
+  const enteredPart = word.slice(0, typedText.length);
+  const remainedPart = word.slice(typedText.length);
+
+  document.querySelector(".entered").textContent = enteredPart;
+  document.querySelector(".remained").textContent = remainedPart;
 }
 
 // 5. 入力をチェックする関数
 function checkInput() {
   const typedWord = inputField.value;
+
+  // リアルタイムで表示を更新（この行を追加）
+  updateWordDisplay(currentWord, typedWord);
 
   if (typedWord === currentWord) {
     // 正解
