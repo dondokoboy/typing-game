@@ -127,3 +127,11 @@ body {
 .remained {
   color: #333;
 }
+
+/* 間違えた文字のスタイル */
+.wrong {
+  background-color: #e74c3c; /* 赤色 */
+  color: white;
+  padding: 2px 4px;
+  border-radius: 4px;
+}

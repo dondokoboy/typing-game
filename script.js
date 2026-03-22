@@ -26,33 +26,55 @@ let score = 0; // スコア
 function showRandomWord() {
   const randomIndex = Math.floor(Math.random() * words.length);
   currentWord = words[randomIndex];
-  // 新しい単語を表示
-  document.querySelector(".entered").textContent = "";
-  document.querySelector(".remained").textContent = currentWord;
+
+  const enteredElement = document.querySelector(".typed-text"); // 変更
+  const remainedElement = document.querySelector(".untyped-text"); // 変更
+
+  if (enteredElement && remainedElement) {
+    enteredElement.textContent = "";
+    remainedElement.textContent = currentWord;
+    // クラスをリセット
+    enteredElement.className = "typed-text entered";
+  }
 }
 
-// 単語の表示を更新する関数（新規追加）
+// 5. 単語の表示を更新する関数
 function updateWordDisplay(word, typedText) {
+  const enteredElement = document.querySelector(".typed-text"); // 変更
+  const remainedElement = document.querySelector(".untyped-text"); // 変更
+
+  if (!enteredElement || !remainedElement) {
+    return;
+  }
+
   const enteredPart = word.slice(0, typedText.length);
   const remainedPart = word.slice(typedText.length);
 
-  document.querySelector(".entered").textContent = enteredPart;
-  document.querySelector(".remained").textContent = remainedPart;
+  enteredElement.textContent = enteredPart;
+
+  // 正解の単語が入力文字で始まっているかチェック
+  if (word.startsWith(typedText)) {
+    enteredElement.className = "typed-text entered"; // 正解：青色
+  } else {
+    enteredElement.className = "typed-text wrong"; // 不正解：赤色
+  }
+
+  remainedElement.textContent = remainedPart;
 }
 
 // 5. 入力をチェックする関数
 function checkInput() {
   const typedWord = inputField.value;
 
-  // リアルタイムで表示を更新（この行を追加）
+  // リアルタイムで表示を更新
   updateWordDisplay(currentWord, typedWord);
 
   if (typedWord === currentWord) {
     // 正解
     score++;
     scoreDisplay.textContent = score;
-    inputField.value = ""; // 入力欄をクリア
-    showRandomWord(); // 次の単語を表示
+    inputField.value = "";
+    showRandomWord();
   }
 }
 
